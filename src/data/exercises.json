@@ -1,0 +1,529 @@
+[
+  {
+    "id": "bodyweight_squat",
+    "name": "Bodyweight Squat",
+    "movementPattern": "squat",
+    "equipment": ["bodyweight"],
+    "environments": ["home", "gym"],
+    "targetArea": "Legs & Glutes",
+    "level": "beginner",
+    "cues": [
+      "Feet shoulder-width apart, toes slightly out.",
+      "Sit back and down while keeping your chest tall.",
+      "Press through your whole foot to stand back up."
+    ],
+    "restSeconds": 60,
+    "image": "/exercises/squat.svg",
+    "source": "free-exercise-db"
+  },
+  {
+    "id": "chair_box_squat",
+    "name": "Box / Chair Squat",
+    "movementPattern": "squat",
+    "equipment": ["bodyweight"],
+    "environments": ["home", "gym"],
+    "targetArea": "Legs & Glutes",
+    "level": "beginner",
+    "cues": [
+      "Stand in front of a sturdy chair or bench.",
+      "Lower slowly until you lightly tap the seat.",
+      "Stand smoothly without rocking forward."
+    ],
+    "restSeconds": 60,
+    "image": "/exercises/squat.svg",
+    "source": "free-exercise-db"
+  },
+  {
+    "id": "goblet_squat",
+    "name": "Dumbbell Goblet Squat",
+    "movementPattern": "squat",
+    "equipment": ["dumbbells"],
+    "environments": ["home", "gym"],
+    "targetArea": "Legs & Glutes",
+    "level": "beginner",
+    "cues": [
+      "Hold one dumbbell close to your chest.",
+      "Keep elbows tucked inside your knees as you lower.",
+      "Drive steadily back to standing."
+    ],
+    "restSeconds": 75,
+    "image": "/exercises/squat.svg",
+    "source": "free-exercise-db"
+  },
+  {
+    "id": "reverse_lunge",
+    "name": "Bodyweight Reverse Lunge",
+    "movementPattern": "squat",
+    "equipment": ["bodyweight"],
+    "environments": ["home", "gym"],
+    "targetArea": "Legs & Balance",
+    "level": "beginner",
+    "cues": [
+      "Step one foot back and lower softly toward the floor.",
+      "Keep your front knee stacked roughly over your ankle.",
+      "Push through the front foot to return to standing."
+    ],
+    "restSeconds": 60,
+    "image": "/exercises/squat.svg",
+    "source": "free-exercise-db"
+  },
+  {
+    "id": "leg_press_machine",
+    "name": "Leg Press",
+    "movementPattern": "squat",
+    "equipment": ["machine"],
+    "environments": ["gym"],
+    "targetArea": "Legs & Glutes",
+    "level": "beginner",
+    "cues": [
+      "Place feet shoulder-width on the middle of the platform.",
+      "Lower until knees bend comfortably without lifting hips.",
+      "Press back smoothly without locking knees hard."
+    ],
+    "restSeconds": 75,
+    "image": "/exercises/squat.svg",
+    "source": "free-exercise-db"
+  },
+  {
+    "id": "glute_bridge",
+    "name": "Glute Bridge",
+    "movementPattern": "hinge",
+    "equipment": ["bodyweight"],
+    "environments": ["home", "gym"],
+    "targetArea": "Glutes & Hamstrings",
+    "level": "beginner",
+    "cues": [
+      "Lie on your back with knees bent and feet flat.",
+      "Squeeze your glutes to lift your hips until body is straight.",
+      "Pause briefly at the top, then lower with control."
+    ],
+    "restSeconds": 45,
+    "image": "/exercises/hinge.svg",
+    "source": "free-exercise-db"
+  },
+  {
+    "id": "hip_hinge_good_morning",
+    "name": "Bodyweight Hip Hinge",
+    "movementPattern": "hinge",
+    "equipment": ["bodyweight"],
+    "environments": ["home", "gym"],
+    "targetArea": "Hamstrings & Back",
+    "level": "beginner",
+    "cues": [
+      "Keep a slight bend in your knees and hands on hips.",
+      "Push your hips straight back with a flat back.",
+      "Return to standing by squeezing your glutes."
+    ],
+    "restSeconds": 45,
+    "image": "/exercises/hinge.svg",
+    "source": "free-exercise-db"
+  },
+  {
+    "id": "dumbbell_rdl",
+    "name": "Dumbbell Romanian Deadlift",
+    "movementPattern": "hinge",
+    "equipment": ["dumbbells"],
+    "environments": ["home", "gym"],
+    "targetArea": "Hamstrings & Glutes",
+    "level": "beginner",
+    "cues": [
+      "Hold dumbbells in front of your thighs, shoulders back.",
+      "Slide hips back as weights glide close to your legs.",
+      "Stand tall once you feel a gentle hamstring stretch."
+    ],
+    "restSeconds": 75,
+    "image": "/exercises/hinge.svg",
+    "source": "free-exercise-db"
+  },
+  {
+    "id": "band_pull_through",
+    "name": "Banded Hip Hinge",
+    "movementPattern": "hinge",
+    "equipment": ["resistance_band"],
+    "environments": ["home", "gym"],
+    "targetArea": "Glutes & Hamstrings",
+    "level": "beginner",
+    "cues": [
+      "Anchor the band low and step forward for light tension.",
+      "Let hips move back smoothly with a neutral spine.",
+      "Stand up tall and finish with glutes engaged."
+    ],
+    "restSeconds": 60,
+    "image": "/exercises/hinge.svg",
+    "source": "free-exercise-db"
+  },
+  {
+    "id": "cable_pull_through",
+    "name": "Cable Pull-Through",
+    "movementPattern": "hinge",
+    "equipment": ["cable"],
+    "environments": ["gym"],
+    "targetArea": "Glutes & Hamstrings",
+    "level": "beginner",
+    "cues": [
+      "Face away from a low cable holding the rope between legs.",
+      "Hinge back with a flat back and soft knees.",
+      "Drive hips forward smoothly to stand tall."
+    ],
+    "restSeconds": 75,
+    "image": "/exercises/hinge.svg",
+    "source": "free-exercise-db"
+  },
+  {
+    "id": "incline_push_up",
+    "name": "Incline Push-Up",
+    "movementPattern": "push",
+    "equipment": ["bodyweight"],
+    "environments": ["home", "gym"],
+    "targetArea": "Chest & Arms",
+    "level": "beginner",
+    "cues": [
+      "Place hands on a sturdy table, bench, or wall.",
+      "Keep your body in a straight line from head to heels.",
+      "Lower chest toward your hands, then press away."
+    ],
+    "restSeconds": 60,
+    "image": "/exercises/push.svg",
+    "source": "free-exercise-db"
+  },
+  {
+    "id": "floor_push_up",
+    "name": "Push-Up (Knees or Toes)",
+    "movementPattern": "push",
+    "equipment": ["bodyweight"],
+    "environments": ["home", "gym"],
+    "targetArea": "Chest & Shoulders",
+    "level": "intermediate",
+    "cues": [
+      "Hands slightly wider than shoulders, core gently braced.",
+      "Lower smoothly with elbows at a comfortable angle.",
+      "Press back up without letting your hips sag."
+    ],
+    "restSeconds": 60,
+    "image": "/exercises/push.svg",
+    "source": "free-exercise-db"
+  },
+  {
+    "id": "dumbbell_floor_press",
+    "name": "Dumbbell Floor Press",
+    "movementPattern": "push",
+    "equipment": ["dumbbells"],
+    "environments": ["home", "gym"],
+    "targetArea": "Chest & Triceps",
+    "level": "beginner",
+    "cues": [
+      "Lie on your back with knees bent and dumbbells over chest.",
+      "Lower elbows until upper arms lightly touch the floor.",
+      "Press weights smoothly back above your chest."
+    ],
+    "restSeconds": 75,
+    "image": "/exercises/push.svg",
+    "source": "free-exercise-db"
+  },
+  {
+    "id": "dumbbell_overhead_press",
+    "name": "Dumbbell Shoulder Press",
+    "movementPattern": "push",
+    "equipment": ["dumbbells"],
+    "environments": ["home", "gym"],
+    "targetArea": "Shoulders & Arms",
+    "level": "beginner",
+    "cues": [
+      "Hold dumbbells at shoulder height with palms forward.",
+      "Keep ribs stacked over hips as you press upward.",
+      "Lower back to shoulder level with control."
+    ],
+    "restSeconds": 75,
+    "image": "/exercises/push.svg",
+    "source": "free-exercise-db"
+  },
+  {
+    "id": "chest_press_machine",
+    "name": "Seated Chest Press Machine",
+    "movementPattern": "push",
+    "equipment": ["machine"],
+    "environments": ["gym"],
+    "targetArea": "Chest & Triceps",
+    "level": "beginner",
+    "cues": [
+      "Adjust seat so handles line up with mid-chest.",
+      "Press forward smoothly while keeping shoulders down.",
+      "Return slowly until you feel a light stretch."
+    ],
+    "restSeconds": 75,
+    "image": "/exercises/push.svg",
+    "source": "free-exercise-db"
+  },
+  {
+    "id": "doorway_towel_row",
+    "name": "Bodyweight Wall / Towel Row",
+    "movementPattern": "pull",
+    "equipment": ["bodyweight"],
+    "environments": ["home", "gym"],
+    "targetArea": "Upper Back",
+    "level": "beginner",
+    "cues": [
+      "Stand tall facing an anchor or wall with slight lean back.",
+      "Draw shoulder blades together as you pull your chest in.",
+      "Lower slowly back to straight arms."
+    ],
+    "restSeconds": 60,
+    "image": "/exercises/pull.svg",
+    "source": "free-exercise-db"
+  },
+  {
+    "id": "band_row",
+    "name": "Resistance Band Row",
+    "movementPattern": "pull",
+    "equipment": ["resistance_band"],
+    "environments": ["home", "gym"],
+    "targetArea": "Back & Biceps",
+    "level": "beginner",
+    "cues": [
+      "Hold band handles with arms extended in front of you.",
+      "Pull elbows straight back near your ribs.",
+      "Pause briefly, then return with control."
+    ],
+    "restSeconds": 60,
+    "image": "/exercises/pull.svg",
+    "source": "free-exercise-db"
+  },
+  {
+    "id": "dumbbell_bent_row",
+    "name": "One-Arm Dumbbell Row",
+    "movementPattern": "pull",
+    "equipment": ["dumbbells"],
+    "environments": ["home", "gym"],
+    "targetArea": "Back & Biceps",
+    "level": "beginner",
+    "cues": [
+      "Support one hand on a chair or bench with flat back.",
+      "Pull the dumbbell toward your hip pocket.",
+      "Lower smoothly without twisting your torso."
+    ],
+    "restSeconds": 60,
+    "image": "/exercises/pull.svg",
+    "source": "free-exercise-db"
+  },
+  {
+    "id": "seated_cable_row",
+    "name": "Seated Cable Row",
+    "movementPattern": "pull",
+    "equipment": ["cable"],
+    "environments": ["gym"],
+    "targetArea": "Mid Back & Arms",
+    "level": "beginner",
+    "cues": [
+      "Sit tall with knees slightly bent and chest lifted.",
+      "Pull the handle toward your lower ribs.",
+      "Return arms forward slowly without rounding forward."
+    ],
+    "restSeconds": 75,
+    "image": "/exercises/pull.svg",
+    "source": "free-exercise-db"
+  },
+  {
+    "id": "lat_pulldown",
+    "name": "Lat Pulldown",
+    "movementPattern": "pull",
+    "equipment": ["cable", "machine"],
+    "environments": ["gym"],
+    "targetArea": "Upper Back",
+    "level": "beginner",
+    "cues": [
+      "Hold the bar slightly wider than shoulders.",
+      "Pull the bar smoothly down toward your upper chest.",
+      "Control the bar back up to straight arms."
+    ],
+    "restSeconds": 75,
+    "image": "/exercises/pull.svg",
+    "source": "free-exercise-db"
+  },
+  {
+    "id": "dead_bug",
+    "name": "Dead Bug",
+    "movementPattern": "core",
+    "equipment": ["bodyweight"],
+    "environments": ["home", "gym"],
+    "targetArea": "Core",
+    "level": "beginner",
+    "cues": [
+      "Lie on your back with knees bent and arms pointing up.",
+      "Keep lower back gently pressed toward the floor.",
+      "Slowly reach opposite arm and leg out, then return."
+    ],
+    "restSeconds": 45,
+    "image": "/exercises/core.svg",
+    "source": "free-exercise-db"
+  },
+  {
+    "id": "forearm_plank",
+    "name": "Incline or Floor Plank",
+    "movementPattern": "core",
+    "equipment": ["bodyweight"],
+    "environments": ["home", "gym"],
+    "targetArea": "Core & Shoulders",
+    "level": "beginner",
+    "cues": [
+      "Rest elbows under shoulders on a mat or sturdy bench.",
+      "Keep a straight line through ears, hips, and heels.",
+      "Breathe steadily — stop if your lower back arches."
+    ],
+    "restSeconds": 45,
+    "image": "/exercises/core.svg",
+    "source": "free-exercise-db"
+  },
+  {
+    "id": "bird_dog",
+    "name": "Bird-Dog",
+    "movementPattern": "core",
+    "equipment": ["bodyweight"],
+    "environments": ["home", "gym"],
+    "targetArea": "Core & Back",
+    "level": "beginner",
+    "cues": [
+      "Start on hands and knees with a flat neutral back.",
+      "Extend opposite arm and leg smoothly without rushing.",
+      "Pause one second, return gently, and switch sides."
+    ],
+    "restSeconds": 45,
+    "image": "/exercises/core.svg",
+    "source": "free-exercise-db"
+  },
+  {
+    "id": "pallof_press_band",
+    "name": "Band Pallof Press",
+    "movementPattern": "core",
+    "equipment": ["resistance_band"],
+    "environments": ["home", "gym"],
+    "targetArea": "Core Stability",
+    "level": "beginner",
+    "cues": [
+      "Stand sideways to a band anchored at chest height.",
+      "Hold the handle at your chest, then press straight out.",
+      "Resist rotating as you return to your chest."
+    ],
+    "restSeconds": 45,
+    "image": "/exercises/core.svg",
+    "source": "free-exercise-db"
+  },
+  {
+    "id": "dumbbell_farmer_carry",
+    "name": "Dumbbell Farmer Carry",
+    "movementPattern": "carry",
+    "equipment": ["dumbbells"],
+    "environments": ["home", "gym"],
+    "targetArea": "Grip & Core",
+    "level": "beginner",
+    "cues": [
+      "Hold a dumbbell at each side with tall posture.",
+      "Walk slowly with steady breathing and level shoulders.",
+      "Set weights down gently at the end of the distance."
+    ],
+    "restSeconds": 60,
+    "image": "/exercises/carry.svg",
+    "source": "free-exercise-db"
+  },
+  {
+    "id": "brisk_walk",
+    "name": "Easy Brisk Walk",
+    "movementPattern": "walking",
+    "equipment": ["bodyweight"],
+    "environments": ["home", "gym"],
+    "targetArea": "Heart & Endurance",
+    "level": "beginner",
+    "cues": [
+      "Walk at a steady pace where you can still talk comfortably.",
+      "Let arms swing naturally and keep shoulders relaxed.",
+      "Slow down smoothly for the final minute."
+    ],
+    "restSeconds": 30,
+    "image": "/exercises/walking.svg",
+    "source": "free-exercise-db"
+  },
+  {
+    "id": "march_in_place",
+    "name": "March in Place",
+    "movementPattern": "walking",
+    "equipment": ["bodyweight"],
+    "environments": ["home", "gym"],
+    "targetArea": "Warm-up & Stamina",
+    "level": "beginner",
+    "cues": [
+      "Lift one knee at a time to a comfortable height.",
+      "Pump your opposite arm lightly for rhythm.",
+      "Keep your posture tall and breathing easy."
+    ],
+    "restSeconds": 30,
+    "image": "/exercises/walking.svg",
+    "source": "free-exercise-db"
+  },
+  {
+    "id": "treadmill_incline_walk",
+    "name": "Gentle Incline Treadmill Walk",
+    "movementPattern": "walking",
+    "equipment": ["machine"],
+    "environments": ["gym"],
+    "targetArea": "Heart & Legs",
+    "level": "beginner",
+    "cues": [
+      "Set a light incline and comfortable walking speed.",
+      "Stand tall without leaning heavily on the handrails.",
+      "Reduce incline slowly during your final minute."
+    ],
+    "restSeconds": 30,
+    "image": "/exercises/walking.svg",
+    "source": "free-exercise-db"
+  },
+  {
+    "id": "cat_cow_flow",
+    "name": "Cat-Cow Mobility Flow",
+    "movementPattern": "mobility",
+    "equipment": ["bodyweight"],
+    "environments": ["home", "gym"],
+    "targetArea": "Spine & Back",
+    "level": "beginner",
+    "cues": [
+      "Start on hands and knees in a comfortable stance.",
+      "Gently arch your back as you inhale, then round as you exhale.",
+      "Move slowly within a pain-free range."
+    ],
+    "restSeconds": 30,
+    "image": "/exercises/mobility.svg",
+    "source": "free-exercise-db"
+  },
+  {
+    "id": "hip_flexor_stretch",
+    "name": "Kneeling Hip & Shoulder Opener",
+    "movementPattern": "mobility",
+    "equipment": ["bodyweight"],
+    "environments": ["home", "gym"],
+    "targetArea": "Hips & Chest",
+    "level": "beginner",
+    "cues": [
+      "Take a relaxed split stance on a mat or standing near support.",
+      "Gently shift forward until you feel a mild stretch.",
+      "Breathe calmly for each side without bouncing."
+    ],
+    "restSeconds": 30,
+    "image": "/exercises/mobility.svg",
+    "source": "free-exercise-db"
+  },
+  {
+    "id": "shoulder_arm_circles",
+    "name": "Shoulder Circles & Chest Openers",
+    "movementPattern": "mobility",
+    "equipment": ["bodyweight"],
+    "environments": ["home", "gym"],
+    "targetArea": "Shoulders & Upper Back",
+    "level": "beginner",
+    "cues": [
+      "Stand tall with relaxed arms at your sides.",
+      "Make slow, smooth circles forward and backward.",
+      "Keep movements gentle and easy to breathe through."
+    ],
+    "restSeconds": 30,
+    "image": "/exercises/mobility.svg",
+    "source": "free-exercise-db"
+  }
+]

@@ -3,6 +3,11 @@ import { Clock, Play, Sparkles, TrendingUp } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { adaptItemsForSessionMode } from '../../lib/progression';
 import {
+  getDaysSinceLastSession,
+  getRescheduledNextOpenDay,
+  shouldShowWelcomeBack,
+} from '../../lib/progressStats';
+import {
   countSessionsThisWeek,
   getActiveSession,
   getCompletedSessions,
@@ -33,6 +38,7 @@ import {
   ProgressBar,
   SecondaryButton,
 } from '../../ui';
+import { WelcomeBackBanner } from './WelcomeBackBanner';
 
 interface TodayPageProps {
   profile: UserProfile;
@@ -212,6 +218,9 @@ export function TodayPage({ profile }: TodayPageProps) {
 
   const estimatedLabel =
     sessionMode === 'short_10m' ? 10 : nextDay.estimatedMinutes;
+  const showWelcomeBack = shouldShowWelcomeBack(completedSessions);
+  const daysAway = getDaysSinceLastSession(completedSessions) ?? 0;
+  const nextOpenDay = getRescheduledNextOpenDay(completedSessions);
 
   return (
     <div className="space-y-5">
@@ -234,6 +243,16 @@ export function TodayPage({ profile }: TodayPageProps) {
           {profile.nickname.charAt(0).toUpperCase()}
         </div>
       </header>
+
+      {/* Welcome-back comeback banner after 4+ inactive days (FR-092, FR-093) */}
+      {showWelcomeBack && !(activeSession?.status === 'in_progress') && (
+        <WelcomeBackBanner
+          daysAway={daysAway}
+          nextOpenDayLabel={nextOpenDay.label}
+          onStartShort={() => handleStart('short_10m')}
+          onMoveToNextDay={handleNotToday}
+        />
+      )}
 
       {/* Weekly target (FR-082 — no punitive daily streak) */}
       <Card className="space-y-3">

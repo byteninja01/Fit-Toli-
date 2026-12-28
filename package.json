@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "type-check": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json",
-    "test": "node --test src/lib/rules.test.ts src/lib/progression.test.ts"
+    "test": "node --test src/lib/rules.test.ts src/lib/progression.test.ts src/lib/progressStats.test.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.121.0",

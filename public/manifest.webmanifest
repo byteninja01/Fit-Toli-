@@ -1,18 +1,99 @@
 {
+  "id": "/",
   "name": "FitToli",
   "short_name": "FitToli",
-  "description": "Every rep moves you forward. Beginner-first social fitness app.",
-  "start_url": "/",
+  "description": "Every rep moves you forward. A beginner-first, zero-guilt social fitness app with workouts, Toli Trail squads, multi-sport logging, community events, and Wrapped.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/?mode=app",
+  "scope": "/",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "background_color": "#050706",
   "theme_color": "#050706",
   "orientation": "portrait",
+  "prefer_related_applications": false,
+  "categories": ["fitness", "health", "lifestyle", "sports"],
+  "launch_handler": {
+    "client_mode": "focus-existing"
+  },
   "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
     {
       "src": "/icons/icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/screenshots/plan.jpg",
+      "sizes": "414x757",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "FitToli weekly workout plan with exercise swaps and set/rep editing"
+    },
+    {
+      "src": "/screenshots/toli-trail.jpg",
+      "sizes": "1024x575",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Toli Trail small-group accountability with cheers and weekly percentages"
+    },
+    {
+      "src": "/screenshots/me-portfolio.jpg",
+      "sizes": "1024x575",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Me portfolio with personal bests, badges, and shareable achievement cards"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Today",
+      "short_name": "Today",
+      "description": "Start today's workout or log a sport",
+      "url": "/today?mode=app",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Toli Trail",
+      "short_name": "Toli",
+      "description": "Check your squad's progress on the Trail",
+      "url": "/toli?mode=app",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Community Events",
+      "short_name": "Events",
+      "description": "Browse Sunday runs, badminton & cricket socials",
+      "url": "/events?mode=app",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "FitToli Wrapped",
+      "short_name": "Wrapped",
+      "description": "View your Monthly & Yearly movement story",
+      "url": "/wrapped?mode=app",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }

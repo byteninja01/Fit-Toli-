@@ -1,9 +1,11 @@
-const CACHE_NAME = 'fittoli-shell-v1';
+const CACHE_NAME = 'fittoli-shell-v2';
 const SHELL_ASSETS = [
   '/',
   '/index.html',
   '/manifest.webmanifest',
   '/icons/icon.svg',
+  '/icons/icon-192.png',
+  '/icons/icon-512.png',
   '/exercises/squat.svg',
   '/exercises/hinge.svg',
   '/exercises/push.svg',

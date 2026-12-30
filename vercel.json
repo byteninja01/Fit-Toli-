@@ -10,6 +10,6 @@
   ],
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api/$1" },
-    { "source": "/((?!assets/|exercises/|icons/|manifest\\.webmanifest|sw\\.js).*)", "destination": "/index.html" }
+    { "source": "/((?!assets/|exercises/|icons/|screenshots/|manifest\\.webmanifest|sw\\.js).*)", "destination": "/index.html" }
   ]
 }

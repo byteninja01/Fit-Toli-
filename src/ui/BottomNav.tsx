@@ -1,5 +1,6 @@
 import { CalendarDays, Home, User, Users } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
+import { isStandaloneAppMode } from '../lib/appMode';
 
 const NAV_ITEMS = [
   { to: '/today', label: 'Today', icon: Home },
@@ -10,8 +11,15 @@ const NAV_ITEMS = [
 
 /** Floating, rounded, glass bottom navigation bar (SRS 7.2, 11.1). */
 export function BottomNav() {
+  const standalone = isStandaloneAppMode();
+
   return (
-    <div className="pointer-events-none fixed bottom-0 left-1/2 z-40 w-full max-w-[430px] -translate-x-1/2 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:bottom-6">
+    <div
+      className={[
+        'pointer-events-none fixed bottom-0 left-1/2 z-40 w-full max-w-[430px] -translate-x-1/2 px-4 pb-[max(1rem,env(safe-area-inset-bottom))]',
+        standalone ? '' : 'sm:bottom-6',
+      ].join(' ')}
+    >
       <nav
         aria-label="Primary navigation"
         className="pointer-events-auto fittoli-glass-nav flex items-center justify-between gap-1 rounded-[24px] p-1.5 shadow-[0_12px_32px_rgba(0,0,0,0.55)]"

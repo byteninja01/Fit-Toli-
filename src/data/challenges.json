@@ -1,0 +1,29 @@
+[
+  {
+    "id": "challenge_steady_two",
+    "title": "Two Steady Check-ins",
+    "description": "Finish 2 planned sessions this week (short 10-min sessions count!).",
+    "targetCount": 2,
+    "metric": "sessions",
+    "pointsReward": 15,
+    "rule": "Counts completed planned sessions in the current local Mon–Sun week."
+  },
+  {
+    "id": "challenge_ten_planned_sets",
+    "title": "Ten Planned Steps",
+    "description": "Complete 10 planned sets toward your Toli Trail this week.",
+    "targetCount": 10,
+    "metric": "planned_sets",
+    "pointsReward": 20,
+    "rule": "Counts only planned sets — extra unplanned sets do not count."
+  },
+  {
+    "id": "challenge_cheer_friend",
+    "title": "Lift Your Circle",
+    "description": "Send 1 positive cheer to a squad-mate or demo member.",
+    "targetCount": 1,
+    "metric": "cheers",
+    "pointsReward": 10,
+    "rule": "Limited to 1 cheer per session."
+  }
+]

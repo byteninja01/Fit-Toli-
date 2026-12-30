@@ -1,3 +1,4 @@
+import { clearActivityStorage } from './activityStorage';
 import { clearAllSessionStorage } from './sessionStorage';
 import { clearToliStorage } from './toliStorage';
 import {
@@ -8,7 +9,7 @@ import {
 } from './storage';
 import { ensureAnonymousSession, supabase } from './supabase';
 import { enqueueSyncMutation, flushSyncQueue } from './syncQueue';
-import type { UserProfile } from './types';
+import type { AvatarLogoId, SportInterestId, UserProfile } from './types';
 
 /** Curated accessible avatar colours (FR-002 — no photo upload needed). */
 export const AVATAR_COLOURS = [
@@ -19,6 +20,44 @@ export const AVATAR_COLOURS = [
   { name: 'Coral', hex: '#FB7185' },
   { name: 'Lavender', hex: '#A78BFA' },
 ] as const;
+
+/** Curated avatar emblems so users can pick a fitness logo alongside their colour. */
+export const AVATAR_LOGOS: ReadonlyArray<{ id: AvatarLogoId; label: string }> = [
+  { id: 'flame', label: 'Flame' },
+  { id: 'dumbbell', label: 'Lift' },
+  { id: 'zap', label: 'Spark' },
+  { id: 'footprints', label: 'Trail' },
+  { id: 'trophy', label: 'Champ' },
+  { id: 'heart_pulse', label: 'Cardio' },
+  { id: 'wind', label: 'Runner' },
+  { id: 'mountain', label: 'Peak' },
+] as const;
+
+/** Non-PII multi-choice fitness & sport interests. */
+export const SPORT_INTERESTS: ReadonlyArray<{
+  id: SportInterestId;
+  label: string;
+  emoji: string;
+}> = [
+  { id: 'gym', label: 'Gym & Lifting', emoji: '🏋️' },
+  { id: 'running', label: 'Running', emoji: '🏃' },
+  { id: 'badminton', label: 'Badminton', emoji: '🏸' },
+  { id: 'cricket', label: 'Cricket', emoji: '🏏' },
+  { id: 'walking', label: 'Walking', emoji: '🚶' },
+  { id: 'cycling', label: 'Cycling', emoji: '🚴' },
+  { id: 'football', label: 'Football', emoji: '⚽' },
+  { id: 'yoga', label: 'Yoga & Mobility', emoji: '🧘' },
+  { id: 'swimming', label: 'Swimming', emoji: '🏊' },
+  { id: 'home_workout', label: 'Home Workout', emoji: '💪' },
+] as const;
+
+export function getSportLabel(id: SportInterestId): string {
+  return SPORT_INTERESTS.find((s) => s.id === id)?.label ?? id;
+}
+
+export function getSportEmoji(id: SportInterestId): string {
+  return SPORT_INTERESTS.find((s) => s.id === id)?.emoji ?? '✨';
+}
 
 export function validateNickname(raw: string): string | null {
   const trimmed = raw.trim();
@@ -34,6 +73,8 @@ export function validateNickname(raw: string): string | null {
 export async function saveOnboardingProfile(input: {
   nickname: string;
   avatarColour: string;
+  avatarLogo?: AvatarLogoId;
+  interests?: SportInterestId[];
   adultConfirmed: boolean;
 }): Promise<UserProfile> {
   const nicknameError = validateNickname(input.nickname);
@@ -52,6 +93,8 @@ export async function saveOnboardingProfile(input: {
     id,
     nickname: input.nickname.trim(),
     avatar_colour: input.avatarColour,
+    avatar_logo: input.avatarLogo,
+    interests: input.interests,
     adult_confirmed: true,
     safety_notice_seen_at: now,
     created_at: getStoredProfile()?.created_at ?? now,
@@ -79,6 +122,23 @@ export async function saveOnboardingProfile(input: {
   return profile;
 }
 
+/** Update optional local identity preferences (logo emblem & sport interests). */
+export function updateProfileIdentity(updates: {
+  avatar_logo?: AvatarLogoId;
+  avatar_colour?: string;
+  interests?: SportInterestId[];
+}): UserProfile | null {
+  const current = getStoredProfile();
+  if (!current) return null;
+  const updated: UserProfile = {
+    ...current,
+    ...updates,
+    updated_at: new Date().toISOString(),
+  };
+  setStoredProfile(updated);
+  return updated;
+}
+
 /**
  * FR-005: Reset current user's data.
  * If connected to Supabase, calls reset_my_data() so Trail steps remain anonymized.
@@ -95,4 +155,5 @@ export async function resetAllUserData(): Promise<void> {
   resetLocalData();
   clearAllSessionStorage();
   clearToliStorage();
+  clearActivityStorage();
 }

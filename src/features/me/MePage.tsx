@@ -1,8 +1,34 @@
 import { useState } from 'react';
-import { Award, Eye, EyeOff, Flame, Trophy } from 'lucide-react';
+import {
+  Award,
+  Bell,
+  CalendarHeart,
+  Eye,
+  EyeOff,
+  FileText,
+  Flame,
+  Gift,
+  Share2,
+  Sparkles,
+  Trophy,
+} from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import {
+  getActivityBreakdown,
+  getActivityLogs,
+  getEventRegistrations,
+  getEventStats,
+  getReminderPreference,
+  saveReminderPreference,
+} from '../../lib/activityStorage';
 import { EXERCISE_MAP } from '../../lib/exercises';
-import { resetAllUserData } from '../../lib/identity';
+import {
+  AVATAR_LOGOS,
+  getSportEmoji,
+  getSportLabel,
+  resetAllUserData,
+  updateProfileIdentity,
+} from '../../lib/identity';
 import {
   computeBadges,
   computeFavouriteExercises,
@@ -16,8 +42,9 @@ import {
 import { getCompletedSessions } from '../../lib/sessionStorage';
 import { getStoredActivePlan } from '../../lib/storage';
 import { getPendingSyncCount } from '../../lib/syncQueue';
-import type { UserProfile } from '../../lib/types';
+import type { AvatarLogoId, ReminderPreference, UserProfile } from '../../lib/types';
 import {
+  AvatarBadge,
   BottomSheet,
   Card,
   EmptyState,
@@ -26,12 +53,16 @@ import {
   SampleBadge,
   SecondaryButton,
 } from '../../ui';
+import { renderAvatarLogoIcon } from '../../ui/AvatarBadge';
+import { JourneyPostSheet } from '../share/JourneyPostSheet';
+import { ShareCardSheet } from '../share/ShareCardSheet';
 import { ConsistencyChart, StrengthChart } from './MeCharts';
 
 const SHOW_STREAK_KEY = 'fittoli:v1:show_streak';
 
 interface MePageProps {
   profile: UserProfile;
+  onProfileUpdate?: (updated: UserProfile) => void;
   onReset: () => void;
 }
 
@@ -39,11 +70,17 @@ interface MePageProps {
  * FR-002, FR-005, FR-080 to FR-084, FR-090 to FR-095:
  * Personal fitness portfolio where EVERY number traces directly to real logs.
  */
-export function MePage({ profile, onReset }: MePageProps) {
+export function MePage({ profile, onProfileUpdate, onReset }: MePageProps) {
   const navigate = useNavigate();
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [resetting, setResetting] = useState(false);
+  const [shareOpen, setShareOpen] = useState(false);
+  const [postOpen, setPostOpen] = useState(false);
+  const [logoSheetOpen, setLogoSheetOpen] = useState(false);
   const [recapPeriod, setRecapPeriod] = useState<'week' | 'month'>('week');
+  const [reminder, setReminder] = useState<ReminderPreference>(() =>
+    getReminderPreference(),
+  );
   const [showStreak, setShowStreak] = useState<boolean>(() => {
     try {
       const saved = window.localStorage.getItem(SHOW_STREAK_KEY);
@@ -54,6 +91,10 @@ export function MePage({ profile, onReset }: MePageProps) {
   });
 
   const sessions = getCompletedSessions();
+  const activityLogs = getActivityLogs();
+  const activityBreakdown = getActivityBreakdown(activityLogs);
+  const eventRegs = getEventRegistrations();
+  const eventStats = getEventStats(eventRegs);
   const activePlan = getStoredActivePlan();
   const weeklyTarget = activePlan?.days.length ?? 3;
   const pendingSync = getPendingSyncCount();
@@ -90,6 +131,31 @@ export function MePage({ profile, onReset }: MePageProps) {
     }
   };
 
+  const handleToggleReminder = () => {
+    const next: ReminderPreference = { ...reminder, enabled: !reminder.enabled };
+    setReminder(next);
+    saveReminderPreference(next);
+    if (
+      next.enabled &&
+      typeof Notification !== 'undefined' &&
+      Notification.permission === 'default'
+    ) {
+      void Notification.requestPermission().catch(() => {});
+    }
+  };
+
+  const handleReminderTimeChange = (timeHHMM: string) => {
+    const next: ReminderPreference = { ...reminder, timeHHMM };
+    setReminder(next);
+    saveReminderPreference(next);
+  };
+
+  const handlePickLogo = (logo?: AvatarLogoId) => {
+    const updated = updateProfileIdentity({ avatar_logo: logo });
+    if (updated && onProfileUpdate) onProfileUpdate(updated);
+    setLogoSheetOpen(false);
+  };
+
   const handleConfirmReset = async () => {
     setResetting(true);
     try {
@@ -106,13 +172,19 @@ export function MePage({ profile, onReset }: MePageProps) {
     <div className="space-y-5">
       {/* Identity Header */}
       <header className="flex items-center gap-4">
-        <div
-          className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full text-xl font-extrabold text-[#101800] ring-2 ring-white/15"
-          style={{ backgroundColor: profile.avatar_colour }}
-          aria-hidden="true"
+        <button
+          type="button"
+          onClick={() => setLogoSheetOpen(true)}
+          aria-label="Change avatar logo"
+          className="rounded-full transition-transform active:scale-95"
         >
-          {profile.nickname.charAt(0).toUpperCase()}
-        </div>
+          <AvatarBadge
+            nickname={profile.nickname}
+            colour={profile.avatar_colour}
+            logo={profile.avatar_logo}
+            size="xl"
+          />
+        </button>
         <div className="min-w-0 flex-1 space-y-1">
           <h1 className="truncate text-2xl font-extrabold tracking-tight text-text-main">
             {profile.nickname}
@@ -131,6 +203,23 @@ export function MePage({ profile, onReset }: MePageProps) {
               </span>
             )}
           </div>
+          {profile.interests && profile.interests.length > 0 && (
+            <div className="flex flex-wrap gap-1 pt-0.5">
+              {profile.interests.slice(0, 4).map((sportId) => (
+                <span
+                  key={sportId}
+                  className="rounded-full border border-white/[0.1] bg-white/[0.04] px-2 py-0.5 text-[10px] font-semibold text-text-secondary"
+                >
+                  {getSportEmoji(sportId)} {getSportLabel(sportId)}
+                </span>
+              ))}
+              {profile.interests.length > 4 && (
+                <span className="px-1 py-0.5 text-[10px] font-semibold text-text-secondary">
+                  +{profile.interests.length - 4} more
+                </span>
+              )}
+            </div>
+          )}
         </div>
       </header>
 
@@ -160,6 +249,149 @@ export function MePage({ profile, onReset }: MePageProps) {
             PRs set
           </p>
         </Card>
+      </div>
+
+      {/* Monthly & Yearly Wrapped (Spotify Wrapped style) */}
+      <Card className="space-y-3 border-accent/35 bg-gradient-to-br from-[#142315] to-[#0E1410]">
+        <div className="flex items-center justify-between gap-2">
+          <div className="space-y-0.5">
+            <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-accent">
+              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+              FitToli Wrapped
+            </p>
+            <p className="text-sm font-extrabold text-text-main">
+              Monthly &amp; Yearly story deck
+            </p>
+          </div>
+          <PillButton onClick={() => navigate('/wrapped')}>Open</PillButton>
+        </div>
+        <p className="text-xs text-text-secondary">
+          See your top sport, total minutes moved, events joined, and your
+          fitness archetype.
+        </p>
+      </Card>
+
+      {/* Community Events & Certificates stats (not just gym!) */}
+      <Card className="space-y-3">
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="flex items-center gap-1.5 text-sm font-bold text-text-main">
+            <CalendarHeart className="h-4 w-4 text-accent" aria-hidden="true" />
+            Community events
+          </h2>
+          <button
+            type="button"
+            onClick={() => navigate('/events')}
+            className="text-xs font-bold text-accent hover:underline"
+          >
+            Browse events
+          </button>
+        </div>
+        <div className="grid grid-cols-3 gap-2 text-center">
+          <div className="rounded-xl border border-white/[0.08] bg-white/[0.03] p-2.5">
+            <p className="text-lg font-extrabold tabular-nums text-accent">
+              {eventStats.joined}
+            </p>
+            <p className="text-[10px] text-text-secondary">Joined</p>
+          </div>
+          <div className="rounded-xl border border-white/[0.08] bg-white/[0.03] p-2.5">
+            <p className="text-lg font-extrabold tabular-nums text-text-main">
+              {eventStats.organised}
+            </p>
+            <p className="text-[10px] text-text-secondary">Organised</p>
+          </div>
+          <div className="rounded-xl border border-white/[0.08] bg-white/[0.03] p-2.5">
+            <p className="text-lg font-extrabold tabular-nums text-text-main">
+              {eventStats.certificates}
+            </p>
+            <p className="text-[10px] text-text-secondary">Certificates</p>
+          </div>
+        </div>
+      </Card>
+
+      {/* Multi-sport Activity Breakdown */}
+      {activityBreakdown.length > 0 && (
+        <Card className="space-y-2.5">
+          <h2 className="text-sm font-bold text-text-main">
+            Sports &amp; activities logged
+          </h2>
+          <ul className="divide-y divide-white/[0.08]">
+            {activityBreakdown.map((item) => (
+              <li
+                key={item.sport}
+                className="flex items-center justify-between gap-2 py-2 text-xs first:pt-0 last:pb-0"
+              >
+                <span className="font-semibold text-text-main">
+                  {getSportEmoji(item.sport)} {getSportLabel(item.sport)}
+                </span>
+                <span className="font-bold tabular-nums text-accent">
+                  {item.sessions} {item.sessions === 1 ? 'log' : 'logs'} ·{' '}
+                  {item.totalMinutes}m
+                </span>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      )}
+
+      {/* Opt-in Daily Workout Reminder (supportive, never guilt) */}
+      <Card className="space-y-3">
+        <div className="flex items-center justify-between gap-3">
+          <div className="space-y-0.5">
+            <h2 className="flex items-center gap-1.5 text-sm font-bold text-text-main">
+              <Bell className="h-4 w-4 text-accent" aria-hidden="true" />
+              Daily workout reminder
+            </h2>
+            <p className="text-[11px] text-text-secondary">
+              Optional gentle nudge at your preferred time — off by default.
+            </p>
+          </div>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={reminder.enabled}
+            onClick={handleToggleReminder}
+            className={[
+              'min-h-[40px] shrink-0 rounded-full border px-3.5 text-xs font-bold transition-colors',
+              reminder.enabled
+                ? 'border-accent bg-accent text-accent-ink'
+                : 'border-white/[0.14] bg-white/[0.04] text-text-secondary',
+            ].join(' ')}
+          >
+            {reminder.enabled ? 'On' : 'Off'}
+          </button>
+        </div>
+        {reminder.enabled && (
+          <label className="flex items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-white/[0.03] px-3 py-2 text-xs">
+            <span className="font-semibold text-text-main">Preferred time</span>
+            <input
+              type="time"
+              value={reminder.timeHHMM}
+              onChange={(e) => handleReminderTimeChange(e.target.value)}
+              className="rounded-lg border border-white/[0.12] bg-[#0E1410] px-2.5 py-1 text-xs font-bold text-accent"
+            />
+          </label>
+        )}
+      </Card>
+
+      {/* Share & Rewards actions (FR-085, FR-087, FR-110) */}
+      <div className="space-y-2.5">
+        <PrimaryButton onClick={() => setShareOpen(true)}>
+          <Share2 className="h-4 w-4" aria-hidden="true" />
+          Share achievement card
+        </PrimaryButton>
+        <div className="grid grid-cols-2 gap-2">
+          <SecondaryButton onClick={() => setPostOpen(true)} className="text-xs">
+            <FileText className="h-4 w-4" aria-hidden="true" />
+            Draft post
+          </SecondaryButton>
+          <SecondaryButton
+            onClick={() => navigate('/rewards')}
+            className="text-xs"
+          >
+            <Gift className="h-4 w-4 text-accent" aria-hidden="true" />
+            Rewards
+          </SecondaryButton>
+        </div>
       </div>
 
       {/* Optional Planned-Day Streak (FR-095: user can hide it) */}
@@ -415,6 +647,37 @@ export function MePage({ profile, onReset }: MePageProps) {
       </Card>
 
       <BottomSheet
+        open={logoSheetOpen}
+        onClose={() => setLogoSheetOpen(false)}
+        title="Choose your identity logo"
+      >
+        <div className="grid grid-cols-4 gap-2">
+          {AVATAR_LOGOS.map((item) => {
+            const selected = profile.avatar_logo === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => handlePickLogo(item.id)}
+                className={[
+                  'flex min-h-[54px] flex-col items-center justify-center gap-1 rounded-xl border text-[10px] font-bold transition-colors',
+                  selected
+                    ? 'border-accent bg-accent/15 text-accent'
+                    : 'border-white/[0.1] bg-white/[0.03] text-text-secondary hover:bg-white/[0.07] hover:text-text-main',
+                ].join(' ')}
+              >
+                {renderAvatarLogoIcon(item.id, 'h-4 w-4')}
+                <span>{item.label}</span>
+              </button>
+            );
+          })}
+        </div>
+        <SecondaryButton fullWidth onClick={() => handlePickLogo(undefined)}>
+          Use nickname initial instead
+        </SecondaryButton>
+      </BottomSheet>
+
+      <BottomSheet
         open={confirmOpen}
         onClose={() => setConfirmOpen(false)}
         title="Reset my data?"
@@ -438,6 +701,26 @@ export function MePage({ profile, onReset }: MePageProps) {
           </SecondaryButton>
         </div>
       </BottomSheet>
+
+      <ShareCardSheet
+        open={shareOpen}
+        onClose={() => setShareOpen(false)}
+        data={{
+          nickname: profile.nickname,
+          avatarColour: profile.avatar_colour,
+          sessionsCount: sessions.length,
+          trailSteps: totalPlannedSets,
+          weeksCompleted,
+          longestRun: streak.longestRun,
+        }}
+      />
+
+      <JourneyPostSheet
+        key={`post-${sessions.length}-${totalPlannedSets}`}
+        open={postOpen}
+        onClose={() => setPostOpen(false)}
+        draftText={`Working on my fitness one session at a time with FitToli.\n\n• Sessions completed: ${sessions.length}\n• Planned sets logged: ${totalPlannedSets}\n• Weeks completed: ${weeksCompleted}\n\nEvery rep moves you forward.`}
+      />
     </div>
   );
 }

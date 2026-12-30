@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CheckCircle2, Clock, Footprints } from 'lucide-react';
+import { Camera, CheckCircle2, Clock, Footprints } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { EXERCISE_MAP } from '../../lib/exercises';
 import { computeProgressionSuggestions } from '../../lib/progression';
@@ -17,6 +17,7 @@ import type { EffortOption } from '../../lib/types';
 import {
   Card,
   EmptyState,
+  FunFactCard,
   PillButton,
   PrimaryButton,
   SecondaryButton,
@@ -209,13 +210,21 @@ export function SessionSummaryPage() {
         )}
       </Card>
 
+      <FunFactCard seed={summary.plannedSetsCompleted + mins} compact />
+
       <div className="space-y-2.5">
-        <PrimaryButton onClick={() => navigate('/today')}>
-          Back to Today
+        <PrimaryButton onClick={() => navigate('/snap')}>
+          <Camera className="h-4 w-4" aria-hidden="true" />
+          Snap &amp; share this session
         </PrimaryButton>
-        <SecondaryButton fullWidth onClick={() => navigate('/toli')}>
-          View Toli
-        </SecondaryButton>
+        <div className="grid grid-cols-2 gap-2">
+          <SecondaryButton onClick={() => navigate('/today')}>
+            Back to Today
+          </SecondaryButton>
+          <SecondaryButton onClick={() => navigate('/toli')}>
+            View Toli
+          </SecondaryButton>
+        </div>
       </div>
     </div>
   );

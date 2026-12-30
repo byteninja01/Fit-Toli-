@@ -1,0 +1,10 @@
+{
+  "appId": "com.fittoli.app",
+  "appName": "FitToli",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "backgroundColor": "#050706",
+  "android": {
+    "backgroundColor": "#050706"
+  }
+}

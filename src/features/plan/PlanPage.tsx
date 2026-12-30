@@ -1,6 +1,14 @@
 import { useState } from 'react';
-import { ArrowLeftRight, CheckCircle2, Clock, Pencil, SlidersHorizontal } from 'lucide-react';
+import {
+  ArrowLeftRight,
+  CheckCircle2,
+  Clock,
+  Pencil,
+  SlidersHorizontal,
+  Sparkles,
+} from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { requestPlanProposal } from '../../lib/aiPlanClient';
 import { EXERCISE_MAP, EXERCISES } from '../../lib/exercises';
 import {
   estimateSessionMinutes,
@@ -23,6 +31,7 @@ import {
   SampleBadge,
   SecondaryButton,
 } from '../../ui';
+import { AiPlanSheet } from './AiPlanSheet';
 import { EditPlanItemSheet, SwapExerciseSheet } from './PlanModals';
 
 interface PlanTarget {
@@ -47,6 +56,8 @@ export function PlanPage() {
   const [swapTarget, setSwapTarget] = useState<PlanTarget | null>(null);
   const [editTarget, setEditTarget] = useState<PlanTarget | null>(null);
   const [acceptedNotice, setAcceptedNotice] = useState(false);
+  const [aiSheetMode, setAiSheetMode] = useState<'build' | 'adjust' | null>(null);
+  const [aiNotice, setAiNotice] = useState<string | null>(null);
 
   const displayedPlan = draftPlan ?? activePlan;
   const isDraft = Boolean(draftPlan);
@@ -146,6 +157,7 @@ export function PlanPage() {
     setStoredActivePlan(accepted);
     setStoredDraftPlan(null);
     setAcceptedNotice(true);
+    setAiNotice(null);
 
     enqueueSyncMutation({
       clientMutationId: `plan:${accepted.id}:v${accepted.version}`,
@@ -159,6 +171,29 @@ export function PlanPage() {
         accepted_at: accepted.acceptedAt,
       },
     });
+  };
+
+  const handleRejectDraft = () => {
+    setDraftPlan(null);
+    setStoredDraftPlan(null);
+    setAiNotice('Proposal rejected. Your previous active plan is unchanged.');
+  };
+
+  const handleAiProposal = async (note?: string) => {
+    const nextVersion = (activePlan?.version ?? 0) + 1;
+    const result = await requestPlanProposal({
+      preferences,
+      note,
+      nextVersion,
+    });
+    setDraftPlan(result.plan);
+    setStoredDraftPlan(result.plan);
+    setSelectedDayIndex(0);
+    setAcceptedNotice(false);
+    setAiNotice(
+      result.notice ??
+        'AI-assisted proposal ready below — review and accept or reject.',
+    );
   };
 
   const swapItem: PlanItem | undefined = swapTarget
@@ -187,7 +222,7 @@ export function PlanPage() {
               }
             />
             <span className="rounded-full border border-accent/30 bg-accent/10 px-2.5 py-0.5 text-[11px] font-bold text-accent">
-              Standard plan
+              {displayedPlan.source === 'ai' ? 'AI-assisted plan' : 'Standard plan'}
             </span>
           </div>
           <button
@@ -216,6 +251,29 @@ export function PlanPage() {
           </p>
         </Card>
       )}
+
+      {aiNotice && (
+        <Card className="border-white/[0.12] bg-white/[0.04] py-3">
+          <p className="text-xs leading-relaxed text-text-secondary">{aiNotice}</p>
+        </Card>
+      )}
+
+      {/* AI Build / Adjust controls (FR-037, FR-038, FR-130, FR-131) */}
+      <div className="flex gap-2">
+        <SecondaryButton
+          className="flex-1 text-xs"
+          onClick={() => setAiSheetMode('build')}
+        >
+          <Sparkles className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+          Build with AI
+        </SecondaryButton>
+        <SecondaryButton
+          className="flex-1 text-xs"
+          onClick={() => setAiSheetMode('adjust')}
+        >
+          Adjust my week
+        </SecondaryButton>
+      </div>
 
       {/* Day switcher */}
       <div
@@ -328,9 +386,16 @@ export function PlanPage() {
       )}
 
       {isDraft ? (
-        <PrimaryButton onClick={handleAcceptPlan}>
-          Accept plan
-        </PrimaryButton>
+        <div className="space-y-2.5">
+          <PrimaryButton onClick={handleAcceptPlan}>
+            Accept plan
+          </PrimaryButton>
+          {activePlan && (
+            <SecondaryButton fullWidth onClick={handleRejectDraft}>
+              Reject proposal
+            </SecondaryButton>
+          )}
+        </div>
       ) : (
         <PrimaryButton onClick={() => navigate('/today')}>
           Back to Today
@@ -358,6 +423,13 @@ export function PlanPage() {
         exerciseName={editExercise?.name ?? 'exercise'}
         item={editItem ?? null}
         onSave={handleEditSave}
+      />
+
+      <AiPlanSheet
+        open={aiSheetMode !== null}
+        mode={aiSheetMode ?? 'build'}
+        onClose={() => setAiSheetMode(null)}
+        onRequest={handleAiProposal}
       />
     </div>
   );

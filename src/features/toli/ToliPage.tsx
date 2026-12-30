@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import {
   Bell,
+  CalendarHeart,
+  Camera,
+  Compass,
   Copy,
   HandHeart,
   LogOut,
@@ -575,6 +578,28 @@ export function ToliPage({ profile }: ToliPageProps) {
           )}
         </div>
       )}
+
+      {/* Opt-in Roadmap Discover preview & FitSnap */}
+      <div className="grid grid-cols-2 gap-2">
+        <SecondaryButton
+          onClick={() => navigate('/snap')}
+          className="text-xs"
+        >
+          <Camera className="h-4 w-4 text-accent" aria-hidden="true" />
+          Send FitSnap
+        </SecondaryButton>
+        <SecondaryButton
+          onClick={() => navigate('/discover')}
+          className="text-xs"
+        >
+          <Compass className="h-4 w-4 text-accent" aria-hidden="true" />
+          Discover
+        </SecondaryButton>
+      </div>
+      <SecondaryButton fullWidth onClick={() => navigate('/events')} className="text-xs">
+        <CalendarHeart className="h-4 w-4 text-accent" aria-hidden="true" />
+        Community runs &amp; events (Sample)
+      </SecondaryButton>
 
       {/* Modals */}
       <CreateToliSheet

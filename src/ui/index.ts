@@ -10,3 +10,7 @@ export { Skeleton } from './Skeleton';
 export { BottomNav } from './BottomNav';
 export { PhoneFrame } from './PhoneFrame';
 export { SampleBadge } from './SampleBadge';
+export { DemoBanner } from './DemoBanner';
+export { InstallHint } from './InstallHint';
+export { AvatarBadge } from './AvatarBadge';
+export { FunFactCard } from './FunFactCard';

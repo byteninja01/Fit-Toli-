@@ -1,14 +1,23 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Check, ShieldAlert, Sparkles } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { enterDemoMode } from '../../lib/demoMode';
 import {
   AVATAR_COLOURS,
+  AVATAR_LOGOS,
   saveOnboardingProfile,
   validateNickname,
 } from '../../lib/identity';
 import { ensureAnonymousSession, isSupabaseConfigured } from '../../lib/supabase';
-import type { UserProfile } from '../../lib/types';
-import { Card, PrimaryButton, SampleBadge } from '../../ui';
+import type { AvatarLogoId, UserProfile } from '../../lib/types';
+import {
+  AvatarBadge,
+  Card,
+  PrimaryButton,
+  SampleBadge,
+  SecondaryButton,
+} from '../../ui';
+import { renderAvatarLogoIcon } from '../../ui/AvatarBadge';
 
 interface WelcomePageProps {
   onComplete: (profile: UserProfile) => void;
@@ -22,6 +31,7 @@ export function WelcomePage({ onComplete }: WelcomePageProps) {
   const navigate = useNavigate();
   const [nickname, setNickname] = useState('');
   const [avatarColour, setAvatarColour] = useState<string>(AVATAR_COLOURS[0].hex);
+  const [avatarLogo, setAvatarLogo] = useState<AvatarLogoId | undefined>(undefined);
   const [adultConfirmed, setAdultConfirmed] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -49,6 +59,7 @@ export function WelcomePage({ onComplete }: WelcomePageProps) {
       const profile = await saveOnboardingProfile({
         nickname,
         avatarColour,
+        avatarLogo,
         adultConfirmed,
       });
       onComplete(profile);
@@ -85,13 +96,12 @@ export function WelcomePage({ onComplete }: WelcomePageProps) {
         {/* Nickname & Avatar colour preview */}
         <Card className="space-y-5">
           <div className="flex items-center gap-3.5">
-            <div
-              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-lg font-extrabold text-[#101800] ring-2 ring-white/15"
-              style={{ backgroundColor: avatarColour }}
-              aria-hidden="true"
-            >
-              {(nickname.trim().charAt(0) || 'F').toUpperCase()}
-            </div>
+            <AvatarBadge
+              nickname={nickname || 'FitToli'}
+              colour={avatarColour}
+              logo={avatarLogo}
+              size="lg"
+            />
             <div className="min-w-0">
               <p className="truncate text-sm font-bold text-text-main">
                 {nickname.trim() || 'Your nickname'}
@@ -163,6 +173,51 @@ export function WelcomePage({ onComplete }: WelcomePageProps) {
               })}
             </div>
           </div>
+
+          <div className="space-y-2">
+            <div className="flex items-center justify-between gap-2">
+              <span className="block text-xs font-bold uppercase tracking-wider text-text-secondary">
+                Identity logo (optional)
+              </span>
+              {avatarLogo && (
+                <button
+                  type="button"
+                  onClick={() => setAvatarLogo(undefined)}
+                  className="text-[11px] font-semibold text-accent hover:underline"
+                >
+                  Use initial
+                </button>
+              )}
+            </div>
+            <div
+              className="grid grid-cols-4 gap-2"
+              role="radiogroup"
+              aria-label="Avatar logo"
+            >
+              {AVATAR_LOGOS.map((item) => {
+                const selected = avatarLogo === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={selected}
+                    aria-label={item.label}
+                    onClick={() => setAvatarLogo(item.id)}
+                    className={[
+                      'flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-xl border text-[10px] font-bold transition-colors active:scale-95',
+                      selected
+                        ? 'border-accent bg-accent/15 text-accent'
+                        : 'border-white/[0.1] bg-white/[0.03] text-text-secondary hover:bg-white/[0.07] hover:text-text-main',
+                    ].join(' ')}
+                  >
+                    {renderAvatarLogoIcon(item.id, 'h-4 w-4')}
+                    <span>{item.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         </Card>
 
         {/* FR-004: Safety notice */}
@@ -211,6 +266,17 @@ export function WelcomePage({ onComplete }: WelcomePageProps) {
         <PrimaryButton type="submit" disabled={submitting}>
           {submitting ? 'Setting up...' : 'Continue to FitToli'}
         </PrimaryButton>
+
+        <SecondaryButton
+          fullWidth
+          onClick={() => {
+            const demoProfile = enterDemoMode();
+            onComplete(demoProfile);
+            navigate('/toli', { replace: true });
+          }}
+        >
+          Try the demo (sample data)
+        </SecondaryButton>
 
         <p className="text-center text-[11px] leading-relaxed text-text-secondary">
           Anonymous sessions stay on this browser. Clearing browser storage or

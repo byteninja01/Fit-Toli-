@@ -2,10 +2,12 @@ import { useState } from 'react';
 import { ArrowLeft, Check } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { EXERCISES } from '../../lib/exercises';
+import { SPORT_INTERESTS, updateProfileIdentity } from '../../lib/identity';
 import { generateRulesPlan } from '../../lib/rules';
 import {
   getStoredActivePlan,
   getStoredPreferences,
+  getStoredProfile,
   setStoredDraftPlan,
   setStoredPreferences,
 } from '../../lib/storage';
@@ -17,6 +19,7 @@ import type {
   EquipmentOption,
   ExperienceOption,
   GoalOption,
+  SportInterestId,
   UserPreferences,
 } from '../../lib/types';
 import { Card, PrimaryButton, ProgressBar, SecondaryButton } from '../../ui';
@@ -106,7 +109,16 @@ export function OnboardingPage() {
   const [equipment, setEquipment] = useState<EquipmentOption[]>(
     existing?.equipment ?? ['bodyweight'],
   );
+  const [interests, setInterests] = useState<SportInterestId[]>(
+    () => existing?.interests ?? getStoredProfile()?.interests ?? ['gym'],
+  );
   const [planningNote, setPlanningNote] = useState(existing?.planningNote ?? '');
+
+  const toggleInterest = (id: SportInterestId) => {
+    setInterests((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
+    );
+  };
 
   const handleEnvironmentChange = (nextEnv: EnvironmentOption) => {
     setEnvironment(nextEnv);
@@ -139,6 +151,7 @@ export function OnboardingPage() {
       equipment: equipment.includes('bodyweight')
         ? equipment
         : ['bodyweight', ...equipment],
+      interests,
       planningNote: planningNote.trim() ? planningNote.trim().slice(0, 200) : undefined,
       updatedAt: new Date().toISOString(),
     };
@@ -148,6 +161,7 @@ export function OnboardingPage() {
 
     setStoredPreferences(prefs);
     setStoredDraftPlan(draftPlan);
+    updateProfileIdentity({ interests });
 
     enqueueSyncMutation({
       clientMutationId: `preferences:${prefs.updatedAt}`,
@@ -234,6 +248,39 @@ export function OnboardingPage() {
               );
             })}
           </div>
+
+          <Card className="space-y-2.5">
+            <div className="space-y-0.5">
+              <p className="text-xs font-bold uppercase tracking-wider text-text-secondary">
+                Sports &amp; activities you enjoy (multi-choice)
+              </p>
+              <p className="text-[11px] text-text-secondary">
+                FitToli isn&apos;t just gym — pick everything you play or want to try.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Sport interests">
+              {SPORT_INTERESTS.map((sport) => {
+                const selected = interests.includes(sport.id);
+                return (
+                  <button
+                    key={sport.id}
+                    type="button"
+                    aria-pressed={selected}
+                    onClick={() => toggleInterest(sport.id)}
+                    className={[
+                      'inline-flex min-h-[44px] items-center gap-1.5 rounded-full border px-3 text-xs font-bold transition-colors active:scale-95',
+                      selected
+                        ? 'border-accent bg-accent text-accent-ink'
+                        : 'border-white/[0.12] bg-white/[0.04] text-text-main hover:bg-white/[0.08]',
+                    ].join(' ')}
+                  >
+                    <span aria-hidden="true">{sport.emoji}</span>
+                    <span>{sport.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </Card>
         </section>
       )}
 

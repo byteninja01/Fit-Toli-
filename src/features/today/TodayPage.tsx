@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Clock, Play, Sparkles, TrendingUp } from 'lucide-react';
+import { CalendarHeart, Camera, Clock, Play, Sparkles, TrendingUp, Trophy } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { adaptItemsForSessionMode } from '../../lib/progression';
 import {
@@ -20,8 +20,14 @@ import {
 import {
   getStoredActivePlan,
   getStoredDraftPlan,
+  getStoredPreferences,
   setStoredActivePlan,
 } from '../../lib/storage';
+import {
+  dismissTryThisToday,
+  isTryThisDismissedToday,
+  pickTryThisToday,
+} from '../../lib/tryThis';
 import { enqueueSyncMutation } from '../../lib/syncQueue';
 import type {
   ActiveSessionState,
@@ -31,13 +37,17 @@ import type {
   UserProfile,
 } from '../../lib/types';
 import {
+  AvatarBadge,
   Card,
   EmptyState,
+  FunFactCard,
   PillButton,
   PrimaryButton,
   ProgressBar,
   SecondaryButton,
 } from '../../ui';
+import { LogActivitySheet } from './LogActivitySheet';
+import { TryThisCard } from './TryThisCard';
 import { WelcomeBackBanner } from './WelcomeBackBanner';
 
 interface TodayPageProps {
@@ -68,6 +78,12 @@ export function TodayPage({ profile }: TodayPageProps) {
   const [suggestions, setSuggestions] = useState<ProgressionSuggestion[]>(() =>
     getPendingSuggestions(),
   );
+  const [tryThisDismissed, setTryThisDismissed] = useState(() =>
+    isTryThisDismissedToday(),
+  );
+  const [activityOpen, setActivityOpen] = useState(false);
+  const [activityNotice, setActivityNotice] = useState<string | null>(null);
+  const tryThis = pickTryThisToday(getStoredPreferences(), activePlan);
 
   if (!activePlan) {
     return (
@@ -81,13 +97,12 @@ export function TodayPage({ profile }: TodayPageProps) {
               Hi, {profile.nickname}
             </h1>
           </div>
-          <div
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-sm font-extrabold text-[#101800]"
-            style={{ backgroundColor: profile.avatar_colour }}
-            aria-label={`${profile.nickname} avatar`}
-          >
-            {profile.nickname.charAt(0).toUpperCase()}
-          </div>
+          <AvatarBadge
+            nickname={profile.nickname}
+            colour={profile.avatar_colour}
+            logo={profile.avatar_logo}
+            size="md"
+          />
         </header>
         <EmptyState
           title={draftPlan ? 'Review your draft plan' : 'Set up your first week'}
@@ -235,14 +250,22 @@ export function TodayPage({ profile }: TodayPageProps) {
             Hi, {profile.nickname}
           </h1>
         </div>
-        <div
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-sm font-extrabold text-[#101800]"
-          style={{ backgroundColor: profile.avatar_colour }}
-          aria-label={`${profile.nickname} avatar`}
-        >
-          {profile.nickname.charAt(0).toUpperCase()}
-        </div>
+        <AvatarBadge
+          nickname={profile.nickname}
+          colour={profile.avatar_colour}
+          logo={profile.avatar_logo}
+          size="md"
+        />
       </header>
+
+      {activityNotice && (
+        <div
+          role="status"
+          className="rounded-xl border border-accent/35 bg-accent/10 px-3.5 py-2.5 text-center text-xs font-bold text-accent"
+        >
+          {activityNotice}
+        </div>
+      )}
 
       {/* Welcome-back comeback banner after 4+ inactive days (FR-092, FR-093) */}
       {showWelcomeBack && !(activeSession?.status === 'in_progress') && (
@@ -431,6 +454,50 @@ export function TodayPage({ profile }: TodayPageProps) {
           </p>
         )}
       </Card>
+
+      {/* Optional "Try this today" variation (FR-024, FR-101, FR-102) */}
+      {tryThis && !tryThisDismissed && (
+        <TryThisCard
+          suggestion={tryThis}
+          onDismiss={() => {
+            dismissTryThisToday();
+            setTryThisDismissed(true);
+          }}
+        />
+      )}
+
+      {/* Bite-sized fun fact to keep fitness light & enjoyable */}
+      <FunFactCard compact />
+
+      {/* Multi-sport & Community quick actions */}
+      <div className="grid grid-cols-2 gap-2">
+        <SecondaryButton onClick={() => setActivityOpen(true)} className="text-xs">
+          <Trophy className="h-4 w-4 text-accent" aria-hidden="true" />
+          Log a sport
+        </SecondaryButton>
+        <SecondaryButton onClick={() => navigate('/events')} className="text-xs">
+          <CalendarHeart className="h-4 w-4 text-accent" aria-hidden="true" />
+          Sunday runs
+        </SecondaryButton>
+      </div>
+
+      {/* Quick FitSnap entry */}
+      <SecondaryButton fullWidth onClick={() => navigate('/snap')}>
+        <Camera className="h-4 w-4 text-accent" aria-hidden="true" />
+        Snap today&apos;s workout or sport
+      </SecondaryButton>
+
+      <LogActivitySheet
+        open={activityOpen}
+        onClose={() => setActivityOpen(false)}
+        defaultSport={profile.interests?.[0] ?? 'running'}
+        onSaved={(entry) => {
+          setActivityNotice(
+            `Logged ${entry.title} (${entry.durationMinutes}m) — added to your Me profile & Wrapped!`,
+          );
+          window.setTimeout(() => setActivityNotice(null), 3200);
+        }}
+      />
     </div>
   );
 }

@@ -1,7 +1,33 @@
+export type AvatarLogoId =
+  | 'flame'
+  | 'dumbbell'
+  | 'zap'
+  | 'footprints'
+  | 'trophy'
+  | 'heart_pulse'
+  | 'wind'
+  | 'mountain';
+
+export type SportInterestId =
+  | 'gym'
+  | 'running'
+  | 'badminton'
+  | 'cricket'
+  | 'walking'
+  | 'cycling'
+  | 'football'
+  | 'yoga'
+  | 'swimming'
+  | 'home_workout';
+
 export interface UserProfile {
   id: string;
   nickname: string;
   avatar_colour: string;
+  /** Optional chosen emblem shown inside the avatar circle (defaults to initial letter). */
+  avatar_logo?: AvatarLogoId;
+  /** Optional non-PII fitness & sport interests chosen during setup. */
+  interests?: SportInterestId[];
   adult_confirmed: true;
   safety_notice_seen_at: string;
   created_at: string;
@@ -45,6 +71,7 @@ export interface UserPreferences {
   durationMinutes: DurationMinutesOption;
   environment: EnvironmentOption;
   equipment: EquipmentOption[];
+  interests?: SportInterestId[];
   planningNote?: string;
   updatedAt: string;
 }
@@ -219,4 +246,46 @@ export interface ToliNudgeRecord {
   toMemberId: string;
   date: string; // YYYY-MM-DD local
   message: string;
+}
+
+export interface ActivityLogEntry {
+  id: string;
+  sport: SportInterestId;
+  title: string;
+  durationMinutes: number;
+  effort: EffortOption;
+  note?: string;
+  loggedAt: string;
+}
+
+export type EventRole = 'participant' | 'organiser';
+
+export interface CommunityEvent {
+  id: string;
+  title: string;
+  category: SportInterestId;
+  scheduleLabel: string;
+  broadArea: string;
+  description: string;
+  sponsorPreview?: string;
+  perkLabel?: string;
+  distanceOrFormat?: string;
+  spotsTaken: number;
+  spotsMax: number;
+  certificateTitle: string;
+  isSample: true;
+}
+
+export interface EventRegistration {
+  eventId: string;
+  role: EventRole;
+  joinedAt: string;
+  checkedInAt: string | null;
+  certificateIssuedAt: string | null;
+}
+
+export interface ReminderPreference {
+  enabled: boolean;
+  timeHHMM: string;
+  label: string;
 }
